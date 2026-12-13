@@ -24,7 +24,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t bug-detection-system:jenkins .'
+                bat '"C:\\Users\\nsinc\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t bug-detection-system:jenkins .'
             }
         }
     }
