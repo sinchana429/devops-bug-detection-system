@@ -1,0 +1,22 @@
+AUTOMATED SOFTWARE TESTING AND BUG DETECTION SYSTEM
+
+TESTING RESULTS
+
+1. Home Page Test - PASSED
+2. Report Bug Test - PASSED
+3. Update Bug Test - PASSED
+4. Delete Bug Test - PASSED
+
+AUTOMATED TESTING:
+4 Tests Passed
+0 Tests Failed
+
+MANUAL TESTING:
+
+1. Bug Reporting - SUCCESSFUL
+2. Bug Display - SUCCESSFUL
+3. Status Update to In Progress - SUCCESSFUL
+4. Status Update to Resolved - SUCCESSFUL
+5. Delete Bug - SUCCESSFUL
+
+OVERALL RESULT: SUCCESSFUL

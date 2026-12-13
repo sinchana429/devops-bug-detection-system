@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bug Tracking System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Automated Bug Tracking System</h1>
+
+    <h2>Report a Bug</h2>
+
+    <form action="/report" method="POST">
+
+        <input type="text" name="title" placeholder="Bug Title" required>
+
+        <textarea name="description" placeholder="Describe the bug" required></textarea>
+
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Functional">Functional</option>
+            <option value="UI">UI</option>
+            <option value="Performance">Performance</option>
+            <option value="Security">Security</option>
+        </select>
+
+        <select name="severity" required>
+            <option value="">Select Severity</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Critical">Critical</option>
+        </select>
+
+        <button type="submit">Report Bug</button>
+
+    </form>
+
+    <h2>Reported Bugs</h2>
+
+    {% for bug in bugs %}
+
+    <div class="bug-card">
+
+        <h3>{{ bug['title'] }}</h3>
+
+        <p>{{ bug['description'] }}</p>
+
+        <p>Category: {{ bug['category'] }}</p>
+
+        <p>Severity: {{ bug['severity'] }}</p>
+
+        <p>Status: {{ bug['status'] }}</p>
+
+        <form action="/update/{{ bug['id'] }}" method="POST">
+
+            <select name="status">
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+
+            <button type="submit">Update Status</button>
+
+        </form>
+
+        <form action="/delete/{{ bug['id'] }}" method="POST">
+            <button type="submit">Delete Bug</button>
+        </form>
+
+    </div>
+
+    {% endfor %}
+
+</body>
+</html>
